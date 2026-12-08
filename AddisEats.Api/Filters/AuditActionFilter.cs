@@ -14,9 +14,9 @@ public class AuditActionFilter : IActionFilter
     public void OnActionExecuting(ActionExecutingContext context)
     {
         _logger.LogInformation(
-            "Executing action {Action}. Arguments: {@Arguments}",
+            "Executing action {Action}. Arguments: {ArgumentNames}",
             context.ActionDescriptor.DisplayName,
-            context.ActionArguments);
+            string.Join(",", context.ActionArguments.Keys));
     }
 
     public void OnActionExecuted(ActionExecutedContext context)

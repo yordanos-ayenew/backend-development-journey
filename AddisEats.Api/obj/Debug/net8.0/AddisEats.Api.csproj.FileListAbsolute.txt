@@ -31,3 +31,5 @@ C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8
 C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8.0\AddisEats.Api.pdb
 C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8.0\AddisEats.Api.genruntimeconfig.cache
 C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8.0\ref\AddisEats.Api.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\AddisEats.Api.xml
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8.0\AddisEats.Api.xml

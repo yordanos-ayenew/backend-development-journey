@@ -11,13 +11,16 @@ public class OrderService : IOrderService
 {
     private readonly IRestaurantService _restaurantService;
     private readonly IMenuService _menuService;
+    private readonly ILogger<OrderService> _logger;
 
     public OrderService(
         IRestaurantService restaurantService,
-        IMenuService menuService)
+        IMenuService menuService,
+        ILogger<OrderService> logger)
     {
         _restaurantService = restaurantService;
         _menuService = menuService;
+        _logger = logger;
     }
 
     public Result<Order> GetById(int id)
@@ -110,6 +113,15 @@ public class OrderService : IOrderService
         };
 
         OrderData.Items.Add(order);
+
+        _logger.LogInformation(
+            "Order {OrderId} placed for restaurant {RestaurantId} with total {TotalEtb} ETB in {Area}",
+            order.Id,
+            order.RestaurantId,
+            order.TotalEtb,
+            order.Area
+        );
+        
         return Result<Order>.Ok(order);
     }
 

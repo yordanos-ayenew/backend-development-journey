@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AddisEats.Api</name>
+    </assembly>
+    <members>
+        <member name="T:AddisEats.Api.Controllers.OrdersController">
+            <summary>
+            Provides endpoints for creating, retrieving, and updating orders.
+            </summary>
+        </member>
+        <member name="M:AddisEats.Api.Controllers.OrdersController.Create(AddisEats.Api.Dtos.CreateOrderRequest)">
+            <summary>
+            Places a new order for delivery.
+            </summary>
+            
+            <param name="request">
+            Contains the restaurant, delivery area and order items.
+            </param>
+            
+            <response code="201">
+            The order was successfully placed.
+            </response>
+            
+            <response code="400">
+            The submitted request contains invalid data.
+            </response>
+            
+            <response code="404">
+            The requested restaurant was not found.
+            </response>
+             
+            <response code="409">
+            The order conflicts with the current restaurant state.
+            </response>
+        </member>
+        <member name="P:AddisEats.Api.Dtos.CreateOrderRequest.RestaurantId">
+            <summary>
+            The restaurant to order from.
+            </summary>
+            <example>14</example>
+        </member>
+        <member name="P:AddisEats.Api.Dtos.CreateOrderRequest.Area">
+            <summary>
+            Delivery area in Addis Ababa.
+            </summary>
+            <example>Bole</example>
+        </member>
+        <member name="P:AddisEats.Api.Dtos.CreateOrderRequest.Phone">
+            <summary>
+            Customer's Ethiopian mobile number.
+            </summary>
+            <example>0911234567</example>
+        </member>
+    </members>
+</doc>

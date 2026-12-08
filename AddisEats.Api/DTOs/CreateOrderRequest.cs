@@ -5,14 +5,26 @@ namespace AddisEats.Api.Dtos;
 
 public class CreateOrderRequest : IValidatableObject
 {
+    /// <summary>
+    /// The restaurant to order from.
+    /// </summary>
+    /// <example>14</example>
     [Range(1, int.MaxValue, ErrorMessage = "Restaurant ID must be greater than zero.")]
     public int RestaurantId {get; set;}
 
+    /// <summary>
+    /// Delivery area in Addis Ababa.
+    /// </summary>
+    /// <example>Bole</example>
     [Required(ErrorMessage = "Delivery area is required.")]
     [StringLength(60, MinimumLength = 2,
         ErrorMessage = "Area must contain between 2 and 60 characters.")]
     public string Area {get; set;} = "";
 
+    /// <summary>
+    /// Customer's Ethiopian mobile number.
+    /// </summary>
+    /// <example>0911234567</example>
     [Required(ErrorMessage = "Customer phone number is required.")]
     [EthiopianMobile]
     public string Phone { get; set; } = "";
