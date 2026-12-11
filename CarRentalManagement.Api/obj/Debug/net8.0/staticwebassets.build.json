@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "OMDSYkV3zkQDNVhWoXmnzM9LWb7F+P+84s3NgtZVO7I=",
+  "Source": "CarRentalManagement.Api",
+  "BasePath": "_content/CarRentalManagement.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
