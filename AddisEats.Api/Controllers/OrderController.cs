@@ -4,12 +4,14 @@ using AddisEats.Api.Services.OrderServices;
 using Microsoft.AspNetCore.Mvc;
 using AddisEats.Api.Common;
 using AddisEats.Api.Filters;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AddisEats.Api.Controllers;
 
 /// <summary>
 /// Provides endpoints for creating, retrieving, and updating orders.
 /// </summary>
+[Authorize]
 [ApiController]
 [Route("api/v1/orders")]
 [ServiceFilter(typeof(AuditActionFilter))]

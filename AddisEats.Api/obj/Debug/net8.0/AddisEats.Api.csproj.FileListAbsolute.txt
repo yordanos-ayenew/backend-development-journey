@@ -33,3 +33,12 @@ C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8
 C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8.0\ref\AddisEats.Api.dll
 C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\AddisEats.Api.xml
 C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\obj\Debug\net8.0\AddisEats.Api.xml
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\docs\openapi.json
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\yohan\projects\backend-development-journey\AddisEats.Api\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll

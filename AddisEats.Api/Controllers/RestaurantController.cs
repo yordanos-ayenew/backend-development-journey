@@ -3,7 +3,6 @@ using AddisEats.Api.Services.MenuServices;
 using AddisEats.Api.Services.RestaurantServices;
 using Microsoft.AspNetCore.Mvc;
 using AddisEats.Api.Models;
-using AddisEats.Api.Dtos;
 
 namespace AddisEats.Api.Controllers;
 
