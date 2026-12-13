@@ -4,11 +4,13 @@ using AddisEats.Api.Services.RestaurantServices;
 using Microsoft.AspNetCore.Mvc;
 using AddisEats.Api.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/restaurants")]
+[EnableRateLimiting("General")]
 public class RestaurantController : ControllerBase
 {
     private readonly IRestaurantService _restaurantService;

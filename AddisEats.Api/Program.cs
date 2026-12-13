@@ -12,6 +12,9 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 using AddisEats.Api.Middleware;
 using AddisEats.Api.Filters;
 using AddisEats.Api.Services.AuthServices;
@@ -100,14 +103,18 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.Configure<MenuOptions>(
     builder.Configuration.GetSection("Menu"));
 
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("frontend", policy =>
     {
         policy
-            .WithOrigins("http://localhost:5173")
-            .AllowAnyHeader()
-            .AllowAnyMethod();
+            .WithOrigins(allowedOrigins)
+            .WithMethods("GET", "POST", "DELETE", "PATCH")
+            .WithHeaders("Authorization", "Content-Type")
+            .SetPreflightMaxAge(TimeSpan.FromMinutes(10));
     });
 });
 
@@ -159,6 +166,33 @@ builder.Services.AddAuthorization(options=>
 
 builder.Services.AddScoped<IAuthorizationHandler, OrderOwnerHandler>();
 
+builder.Services.Configure<KestrelServerOptions>(options =>
+{
+    options.Limits.MaxRequestBodySize = 2 * 1024 * 1024;
+    options.AddServerHeader = false;
+});
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddFixedWindowLimiter("General", limiter =>
+    {
+        limiter.PermitLimit = 100;
+        limiter.Window = TimeSpan.FromMinutes(1);
+        limiter.QueueLimit = 0;
+        limiter.AutoReplenishment = true;
+    });
+
+    options.AddFixedWindowLimiter("Login", limiter =>
+    {
+        limiter.PermitLimit = 5;
+        limiter.Window = TimeSpan.FromMinutes(1);
+        limiter.QueueLimit = 0;
+        limiter.AutoReplenishment = true;
+    });
+});
+
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
@@ -174,13 +208,20 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+}
+
 app.UseHttpsRedirection();
+
+app.UseMiddleware<SecurityHeadersMiddleware>();
+
+app.UseRouting();
 
 app.UseCors("frontend");
 
-// app.UseRateLimiter();
-
-app.UseRouting();
+app.UseRateLimiter();
 
 app.UseAuthentication();
 

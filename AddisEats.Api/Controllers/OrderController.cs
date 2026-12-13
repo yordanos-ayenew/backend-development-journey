@@ -7,6 +7,7 @@ using AddisEats.Api.Filters;
 using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
 using System.Security.Claims;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace AddisEats.Api.Controllers;
 
@@ -17,6 +18,7 @@ namespace AddisEats.Api.Controllers;
 [ApiController]
 [Route("api/v1/orders")]
 [ServiceFilter(typeof(AuditActionFilter))]
+[EnableRateLimiting("General")]
 public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orderService;

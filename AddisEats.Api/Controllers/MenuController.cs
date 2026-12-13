@@ -4,11 +4,13 @@ using AddisEats.Api.Services.MenuServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using AddisEats.Api.Dtos;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/menu-items")]
+[EnableRateLimiting("General")]
 public class MenuController : ControllerBase
 {
     private readonly IMenuService _menuService;

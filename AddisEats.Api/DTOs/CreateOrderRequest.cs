@@ -31,6 +31,7 @@ public class CreateOrderRequest : IValidatableObject
 
     [Required(ErrorMessage = "Order items are required.")]
     [MinLength(1, ErrorMessage = "An order needs at least one item.")]
+    [MaxLength(50, ErrorMessage = "An order cannot contain more than 50 items.")]
     public List<OrderLineRequest> Items { get; set; } = new();
 
     public bool IsScheduled { get; set; }
