@@ -13,6 +13,7 @@ public class Order
 {
     public int Id { get; set; }
     public int RestaurantId { get; set; }
+    public int CustomerId { get; set; }
     public string Area { get; set; } = "";
     public string Phone { get; set; } = "";
     public List<OrderLine> Items { get; set; } = new();

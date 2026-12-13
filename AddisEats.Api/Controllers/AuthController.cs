@@ -2,9 +2,11 @@ using AddisEats.Api.Common;
 using AddisEats.Api.DTOs;
 using AddisEats.Api.Services.AuthServices;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AddisEats.Api.Controllers;
 
+[AllowAnonymous]
 [ApiController]
 [Route("api/v1/auth")]
 [Tags("Authentication")]

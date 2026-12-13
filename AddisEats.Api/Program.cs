@@ -10,11 +10,13 @@ using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi.Models;
 using AddisEats.Api.Middleware;
 using AddisEats.Api.Filters;
 using AddisEats.Api.Services.AuthServices;
 using AddisEats.Api.Models;
+using AddisEats.Api.Authorization;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -142,7 +144,20 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options=>
+{
+    options.AddPolicy("VerifiedCustomer", policy =>
+    {
+        policy.RequireRole("Customer");
+        policy.RequireClaim("IsVerified", "true");
+    });
+
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
+
+builder.Services.AddScoped<IAuthorizationHandler, OrderOwnerHandler>();
 
 var app = builder.Build();
 

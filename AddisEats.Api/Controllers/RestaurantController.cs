@@ -3,6 +3,7 @@ using AddisEats.Api.Services.MenuServices;
 using AddisEats.Api.Services.RestaurantServices;
 using Microsoft.AspNetCore.Mvc;
 using AddisEats.Api.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AddisEats.Api.Controllers;
 
@@ -63,6 +64,7 @@ public class RestaurantController : ControllerBase
         return Ok(restaurant.ToDto());
     }
 
+    [Authorize(Policy = "VerifiedCustomer")]
     [HttpGet("{id:int}/menu")]
     public IActionResult GetMenu(
         int id,

@@ -5,33 +5,47 @@ using Microsoft.AspNetCore.Mvc;
 using AddisEats.Api.Common;
 using AddisEats.Api.Filters;
 using Microsoft.AspNetCore.Authorization;
+using AddisEats.Api.Authorization;
+using System.Security.Claims;
 
 namespace AddisEats.Api.Controllers;
 
 /// <summary>
 /// Provides endpoints for creating, retrieving, and updating orders.
 /// </summary>
-[Authorize]
+
 [ApiController]
 [Route("api/v1/orders")]
 [ServiceFilter(typeof(AuditActionFilter))]
 public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orderService;
+    private readonly IAuthorizationService _authorizationService;
 
-    public OrdersController(IOrderService orderService)
+    public OrdersController(IOrderService orderService, IAuthorizationService authorizationService)
     {
         _orderService = orderService;
+        _authorizationService = authorizationService;
     }
 
     [HttpGet("{id:int}")]
-    public IActionResult GetOne(int id)
+    public async Task<IActionResult> GetOne(int id)
     {
-        var result = _orderService.GetById(id);
-        if (!result.IsSuccess)
-            return result.ToActionResult(this);
+        var order = _orderService.GetById(id);
+        if (!order.IsSuccess)
+            return order.ToActionResult(this);
 
-        return Ok(result.Value!.ToDto());
+        var result = await _authorizationService.AuthorizeAsync(
+            User, 
+            order.Value!, 
+            OrderOperations.Read);
+
+        if (!result.Succeeded)
+        {
+            return Forbid();
+        }
+
+        return Ok(order.Value!.ToDto());
     }
 
     /// <summary>
@@ -66,9 +80,17 @@ public class OrdersController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
     
+    [Authorize(Roles = "Customer")]
     public IActionResult Create([FromBody] CreateOrderRequest request)
     {
-        var result = _orderService.Place(request);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userId, out var customerId))
+        {
+            return Unauthorized();
+        }
+        
+        var result = _orderService.Place(request, customerId);
         if (!result.IsSuccess)
             return result.ToActionResult(this);
 

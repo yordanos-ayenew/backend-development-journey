@@ -36,7 +36,7 @@ public class OrderService : IOrderService
         return Result<Order>.Ok(order);
     }
 
-    public Result<Order> Place(CreateOrderRequest request)
+    public Result<Order> Place(CreateOrderRequest request, int customerId)
     {
         var restaurant = _restaurantService.GetById(request.RestaurantId);
 
@@ -57,7 +57,7 @@ public class OrderService : IOrderService
         }
 
         var existingOpenOrders = OrderData.Items.Count(o =>
-            o.Phone == request.Phone &&
+            o.CustomerId == customerId &&
             o.Status != OrderStatus.Delivered &&
             o.Status != OrderStatus.Cancelled);
 
@@ -103,6 +103,7 @@ public class OrderService : IOrderService
                 : OrderData.Items.Max(o => o.Id) + 1,
 
             RestaurantId = restaurant.Id,
+            CustomerId = customerId,
             Area = request.Area,
             Phone = request.Phone,
             Items = orderLines,
