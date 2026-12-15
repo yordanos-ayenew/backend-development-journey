@@ -2,6 +2,7 @@ using CarRentalManagement.Api.Data;
 using CarRentalManagement.Api.Services.VehicleServices;
 using CarRentalManagement.Api.Services.CustomerServices;
 using CarRentalManagement.Api.Services.AgencyServices;
+using CarRentalManagement.Api.Services.RentServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddSingleton<CarRentalDataStore>();
 builder.Services.AddScoped<IVehicleService, VehicleService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IAgencyService, AgencyService>();
+builder.Services.AddScoped<IRentService, RentService>();
 
 var app = builder.Build();
 
